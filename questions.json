@@ -1948,5 +1948,395 @@
     ],
     "answer": "Reduce operational toil for HA, backups, and patching",
     "explanation": "Managed services shift undifferentiated ops burden."
+  },
+  {
+    "id": "q151",
+    "category": "Elasticsearch",
+    "question": "What is Elasticsearch primarily optimized for?",
+    "options": [
+      "Full-text search and near-real-time document analytics",
+      "Multi-row ACID transfers between financial ledgers",
+      "Low-latency session caches with automatic key eviction",
+      "Erasure-coded blob storage for large media uploads"
+    ],
+    "answer": "Full-text search and near-real-time document analytics",
+    "explanation": "Elasticsearch shines at search and log/analytics workloads."
+  },
+  {
+    "id": "q152",
+    "category": "Elasticsearch",
+    "question": "What does an inverted index enable in Elasticsearch?",
+    "options": [
+      "Fast term-to-document lookups for search queries",
+      "Strict foreign-key cascades across relational tables",
+      "Automatic TLS termination at every coordinating node",
+      "Guaranteed exactly-once delivery for indexing requests"
+    ],
+    "answer": "Fast term-to-document lookups for search queries",
+    "explanation": "Inverted indexes map terms to matching document IDs."
+  },
+  {
+    "id": "q153",
+    "category": "Elasticsearch",
+    "question": "Why is Elasticsearch usually a poor system of record alone?",
+    "options": [
+      "Near-real-time indexing and weaker multi-doc ACID guarantees",
+      "It cannot store string fields without Base64 encoding",
+      "Cluster nodes refuse to replicate any primary shard",
+      "Queries are limited to exact _id lookups only forever"
+    ],
+    "answer": "Near-real-time indexing and weaker multi-doc ACID guarantees",
+    "explanation": "Prefer a primary DB; use ES as a search/secondary index."
+  },
+  {
+    "id": "q154",
+    "category": "Elasticsearch",
+    "question": "What is a shard in an Elasticsearch index?",
+    "options": [
+      "A horizontal partition of the index distributed on nodes",
+      "A single cached HTTP response stored at the CDN edge",
+      "A Redis sorted set used only for relevance scoring",
+      "A Postgres WAL segment required for crash recovery"
+    ],
+    "answer": "A horizontal partition of the index distributed on nodes",
+    "explanation": "Shards split index data for scale and parallelism."
+  },
+  {
+    "id": "q155",
+    "category": "Elasticsearch",
+    "question": "What do replica shards primarily provide?",
+    "options": [
+      "Read scaling and failover if a primary shard is lost",
+      "Stronger serializable isolation than Postgres offers",
+      "Automatic conversion of JSON docs into SQL schemas",
+      "Elimination of the need for any refresh interval"
+    ],
+    "answer": "Read scaling and failover if a primary shard is lost",
+    "explanation": "Replicas improve availability and search throughput."
+  },
+  {
+    "id": "q156",
+    "category": "Elasticsearch",
+    "question": "What does the refresh interval control in Elasticsearch?",
+    "options": [
+      "How soon newly indexed docs become searchable",
+      "How often cluster certificates are rotated nightly",
+      "Maximum size of a single bulk indexing HTTP payload",
+      "Number of concurrent merges allowed per data center"
+    ],
+    "answer": "How soon newly indexed docs become searchable",
+    "explanation": "Refresh makes recent indexed documents searchable."
+  },
+  {
+    "id": "q157",
+    "category": "Elasticsearch",
+    "question": "When is the bulk API preferable to single-document indexing?",
+    "options": [
+      "High ingest volume where amortized round trips matter",
+      "One-off updates to a single rarely changing document",
+      "Only when you must disable replicas during indexing",
+      "Whenever queries need exact relational JOIN semantics"
+    ],
+    "answer": "High ingest volume where amortized round trips matter",
+    "explanation": "Bulk indexing reduces overhead for high write rates."
+  },
+  {
+    "id": "q158",
+    "category": "Elasticsearch",
+    "question": "What is a common dual-write pattern with Postgres and Elasticsearch?",
+    "options": [
+      "Write the source of truth to Postgres, then async index to ES",
+      "Store only in ES and treat Postgres as a read-through cache",
+      "Disable Postgres WAL so ES becomes the durability layer",
+      "Use ES shards as foreign keys inside relational tables"
+    ],
+    "answer": "Write the source of truth to Postgres, then async index to ES",
+    "explanation": "Keep Postgres authoritative; index into ES asynchronously."
+  },
+  {
+    "id": "q159",
+    "category": "Elasticsearch",
+    "question": "Which query type is BM25 most associated with?",
+    "options": [
+      "Relevance-ranked full-text matching on analyzed terms",
+      "Exact primary-key equality checks on numeric IDs only",
+      "Geohash neighbor search without any text analysis",
+      "Vector ANN search using HNSW graph traversal alone"
+    ],
+    "answer": "Relevance-ranked full-text matching on analyzed terms",
+    "explanation": "BM25 scores lexical relevance for text search."
+  },
+  {
+    "id": "q160",
+    "category": "Elasticsearch",
+    "question": "What problem can mapping explosion cause in Elasticsearch?",
+    "options": [
+      "Too many dynamic fields inflate cluster state and memory",
+      "Shards automatically merge into a single unreplicated index",
+      "Analyzers stop tokenizing English text under all settings",
+      "Replicas refuse to promote when the primary disappears"
+    ],
+    "answer": "Too many dynamic fields inflate cluster state and memory",
+    "explanation": "Unbounded dynamic fields can overwhelm cluster metadata."
+  },
+  {
+    "id": "q161",
+    "category": "Elasticsearch",
+    "question": "Why might you use an alias when reindexing in Elasticsearch?",
+    "options": [
+      "Atomically point reads to a new index after rebuild",
+      "Compress old segments without creating any new index",
+      "Force every query onto a single coordinating-only node",
+      "Convert text fields into dense embedding vectors inline"
+    ],
+    "answer": "Atomically point reads to a new index after rebuild",
+    "explanation": "Aliases enable zero-downtime cutover after reindex."
+  },
+  {
+    "id": "q162",
+    "category": "Elasticsearch",
+    "question": "What is a practical use of Elasticsearch for application logs?",
+    "options": [
+      "Index structured logs and query them with Kibana/dashboards",
+      "Replace object storage for immutable multi-GB media files",
+      "Serve as the only durable queue for payment side effects",
+      "Terminate WebSocket connections for realtime browser UIs"
+    ],
+    "answer": "Index structured logs and query them with Kibana/dashboards",
+    "explanation": "ELK-style stacks use ES for searchable log analytics."
+  },
+  {
+    "id": "q163",
+    "category": "SSE",
+    "question": "What does Server-Sent Events (SSE) provide over plain HTTP?",
+    "options": [
+      "A long-lived server-to-client text event stream",
+      "Full duplex binary framing identical to raw TCP sockets",
+      "Client-to-server streaming without any HTTP response",
+      "Automatic multi-document ACID transactions for events"
+    ],
+    "answer": "A long-lived server-to-client text event stream",
+    "explanation": "SSE streams one-way events from server to client."
+  },
+  {
+    "id": "q164",
+    "category": "SSE",
+    "question": "How does SSE differ most clearly from WebSockets?",
+    "options": [
+      "SSE is unidirectional server→client over HTTP",
+      "SSE requires a custom binary protocol instead of text",
+      "SSE cannot reconnect automatically after network drops",
+      "SSE only works inside Postgres LISTEN/NOTIFY channels"
+    ],
+    "answer": "SSE is unidirectional server→client over HTTP",
+    "explanation": "SSE is one-way; WebSockets are bidirectional."
+  },
+  {
+    "id": "q165",
+    "category": "SSE",
+    "question": "Which HTTP response content type is standard for SSE?",
+    "options": [
+      "text/event-stream for continuous event payloads",
+      "application/grpc+proto for multiplexed binary frames",
+      "multipart/form-data for chunked file upload parts",
+      "application/octet-stream reserved for WebSocket upgrades"
+    ],
+    "answer": "text/event-stream for continuous event payloads",
+    "explanation": "SSE responses use text/event-stream."
+  },
+  {
+    "id": "q166",
+    "category": "SSE",
+    "question": "When is SSE often a better fit than WebSockets?",
+    "options": [
+      "Server push notifications without client→server streaming",
+      "Realtime collaborative editing with frequent client writes",
+      "Binary game-state sync needing sub-millisecond duplex IO",
+      "Replacing HTTPS entirely with plaintext UDP datagrams"
+    ],
+    "answer": "Server push notifications without client→server streaming",
+    "explanation": "Prefer SSE for simple server-push over HTTP."
+  },
+  {
+    "id": "q167",
+    "category": "SSE",
+    "question": "What does the browser EventSource API mainly handle for you?",
+    "options": [
+      "Opening the stream and automatic reconnection on drop",
+      "Encrypting payloads with per-event rotating AES keys",
+      "Upgrading the connection into a full duplex WebSocket",
+      "Persisting every event into IndexedDB before delivery"
+    ],
+    "answer": "Opening the stream and automatic reconnection on drop",
+    "explanation": "EventSource manages SSE connect/reconnect behavior."
+  },
+  {
+    "id": "q168",
+    "category": "SSE",
+    "question": "Why can SSE be awkward behind some reverse proxies?",
+    "options": [
+      "Intermediaries may buffer or timeout long-lived streams",
+      "Browsers forbid SSE on any origin that also serves HTML",
+      "SSE payloads cannot include JSON without Base64 wrapping",
+      "Load balancers must disable TLS to forward event streams"
+    ],
+    "answer": "Intermediaries may buffer or timeout long-lived streams",
+    "explanation": "Proxies often buffer/timeout unless configured for streaming."
+  },
+  {
+    "id": "q169",
+    "category": "SSE",
+    "question": "What is a Last-Event-ID header used for in SSE?",
+    "options": [
+      "Resume the stream after reconnect from the last seen event",
+      "Authenticate the client using a signed JWT access token",
+      "Select which WebSocket subprotocol the server should use",
+      "Compress historical events into a single multipart blob"
+    ],
+    "answer": "Resume the stream after reconnect from the last seen event",
+    "explanation": "Last-Event-ID supports resuming after reconnects."
+  },
+  {
+    "id": "q170",
+    "category": "SSE",
+    "question": "Which limitation is inherent to browser SSE compared with WebSockets?",
+    "options": [
+      "Clients cannot send arbitrary messages on the same SSE channel",
+      "Servers cannot push more than one event per TCP connection",
+      "SSE forbids UTF-8 text and only allows binary frames",
+      "Browsers never reconnect if the SSE connection drops"
+    ],
+    "answer": "Clients cannot send arbitrary messages on the same SSE channel",
+    "explanation": "SSE has no client→server message channel on the stream."
+  },
+  {
+    "id": "q171",
+    "category": "WebSockets",
+    "question": "What does a WebSocket connection provide after the HTTP upgrade?",
+    "options": [
+      "Persistent bidirectional messaging over a single connection",
+      "One-shot request/response cycles identical to plain REST",
+      "Server-only push with no client frames allowed afterward",
+      "Automatic SQL transactions spanning browser and database"
+    ],
+    "answer": "Persistent bidirectional messaging over a single connection",
+    "explanation": "WebSockets keep a duplex channel open for both sides."
+  },
+  {
+    "id": "q172",
+    "category": "WebSockets",
+    "question": "What is the WebSocket handshake based on?",
+    "options": [
+      "An HTTP Upgrade request that switches protocols",
+      "A raw UDP discover packet with no HTTP involved",
+      "A gRPC trailers-only response without status codes",
+      "A Postgres COPY stream negotiated via SSL renegotiation"
+    ],
+    "answer": "An HTTP Upgrade request that switches protocols",
+    "explanation": "Browsers start WebSockets via HTTP Upgrade."
+  },
+  {
+    "id": "q173",
+    "category": "WebSockets",
+    "question": "When are WebSockets preferable to short polling?",
+    "options": [
+      "Frequent bidirectional updates with lower overhead",
+      "Rare daily report downloads of large static CSV files",
+      "One-off form POSTs that never need a server push",
+      "CDN-cached asset fetches that must remain cacheable"
+    ],
+    "answer": "Frequent bidirectional updates with lower overhead",
+    "explanation": "WebSockets cut chatty polling for live duplex traffic."
+  },
+  {
+    "id": "q174",
+    "category": "WebSockets",
+    "question": "Why must WebSocket servers send application-level heartbeats?",
+    "options": [
+      "Detect half-open connections that TCP alone may not notice",
+      "Force every message to be stored in a relational ledger",
+      "Convert text frames into SSE events automatically",
+      "Disable load-balancer health checks during peak traffic"
+    ],
+    "answer": "Detect half-open connections that TCP alone may not notice",
+    "explanation": "Heartbeats/pings reveal dead peers and idle timeouts."
+  },
+  {
+    "id": "q175",
+    "category": "WebSockets",
+    "question": "What sticky sessions / connection affinity often solve for WS farms?",
+    "options": [
+      "Keep a client on the node holding its socket state",
+      "Guarantee exactly-once delivery across all WS messages",
+      "Replace TLS with mutual authentication certificates only",
+      "Automatically shard Redis keys by WebSocket path prefix"
+    ],
+    "answer": "Keep a client on the node holding its socket state",
+    "explanation": "Affinity keeps a socket pinned to one backend instance."
+  },
+  {
+    "id": "q176",
+    "category": "WebSockets",
+    "question": "Which layer typically terminates many public WebSocket connections?",
+    "options": [
+      "A reverse proxy or API gateway that upgrades HTTP",
+      "A vector database coordinating HNSW graph queries",
+      "An object store issuing only pre-signed download URLs",
+      "A nightly cron worker compacting cold analytical tables"
+    ],
+    "answer": "A reverse proxy or API gateway that upgrades HTTP",
+    "explanation": "Edge proxies commonly terminate and route WebSockets."
+  },
+  {
+    "id": "q177",
+    "category": "WebSockets",
+    "question": "What is a common scaling pattern for multi-node WebSocket apps?",
+    "options": [
+      "Pub/sub or a shared bus to fan out events across nodes",
+      "Store all sockets only in one process with no redistribution",
+      "Disable heartbeats so idle connections never reconnect",
+      "Use SSE Last-Event-ID as the sole cross-node routing key"
+    ],
+    "answer": "Pub/sub or a shared bus to fan out events across nodes",
+    "explanation": "A shared pub/sub lets any node publish to remote sockets."
+  },
+  {
+    "id": "q178",
+    "category": "WebSockets",
+    "question": "Why can WebSockets be harder to cache than REST GETs?",
+    "options": [
+      "They are stateful long-lived connections, not cacheable responses",
+      "Browsers encrypt every frame so CDNs cannot store hits",
+      "WebSocket URLs are forbidden from using HTTPS origins",
+      "Proxies convert all WS traffic into idempotent GET polls"
+    ],
+    "answer": "They are stateful long-lived connections, not cacheable responses",
+    "explanation": "Live sockets do not fit classic HTTP response caching."
+  },
+  {
+    "id": "q179",
+    "category": "WebSockets",
+    "question": "What should you validate during the WebSocket upgrade?",
+    "options": [
+      "Auth cookies/tokens and origin checks before accepting",
+      "Only the Sec-WebSocket-Key length and nothing else",
+      "That the client disabled TLS for lower handshake latency",
+      "That every message will fit in a single UDP datagram"
+    ],
+    "answer": "Auth cookies/tokens and origin checks before accepting",
+    "explanation": "Authenticate and check Origin before upgrading."
+  },
+  {
+    "id": "q180",
+    "category": "WebSockets",
+    "question": "When might you choose SSE instead of WebSockets for LLM token streaming?",
+    "options": [
+      "You mainly need server→client token push over simple HTTP",
+      "The client must stream audio frames back every few milliseconds",
+      "You require multiplexed binary channels with custom opcodes",
+      "Both sides must negotiate subprotocols for game state sync"
+    ],
+    "answer": "You mainly need server→client token push over simple HTTP",
+    "explanation": "SSE is often enough for one-way token/event streaming."
   }
 ]

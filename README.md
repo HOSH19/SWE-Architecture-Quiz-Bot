@@ -4,9 +4,9 @@ Daily Telegram quiz that sends **10 multiple-choice questions** on software engi
 
 ## Topics
 
-Postgres, MongoDB, Redis, MinIO, Qdrant, load balancing, API design, frontend architecture, background jobs, RAG, agentic workflows, and general system design.
+Postgres, MongoDB, Redis, MinIO, Qdrant, Elasticsearch, load balancing, API design, frontend architecture, SSE, WebSockets, background jobs, RAG, agentic workflows, and general system design.
 
-Question bank: **150** items in [`questions.json`](questions.json). Options are length-balanced so the correct answer is harder to guess by size alone. The daily set is shuffled with a date seed (SGT).
+Question bank: **180** items in [`questions.json`](questions.json). Options are length-balanced so the correct answer is harder to guess by size alone. The daily set is shuffled with a date seed (SGT).
 
 ## Setup
 
