@@ -27,7 +27,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate question bank
-        run: python -c "from send_quiz import load_questions, QUESTIONS_PATH; qs=load_questions(QUESTIONS_PATH); print(f'OK: {len(qs)} questions')"
+        run: |
+          python -c "from send_quiz import load_questions, QUESTIONS_PATH; qs=load_questions(QUESTIONS_PATH); print(len(qs))"
 
       - name: Send daily quiz
         env:
