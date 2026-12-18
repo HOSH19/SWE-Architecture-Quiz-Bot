@@ -73,12 +73,31 @@ def telegram_request(token: str, method: str, payload: dict[str, Any]) -> dict[s
     return data
 
 
+def build_explanation(question: dict[str, Any]) -> str:
+    """Include the correct answer in the explanation (max 200 chars).
+
+    Telegram shows this after a wrong answer or when you tap the 💡 icon.
+    Native quiz UIs do not always make the correct option obvious.
+    """
+    prefix = f"Answer: {question['answer']}. "
+    body = question["explanation"].strip()
+    text = prefix + body
+    if len(text) <= 200:
+        return text
+    # Prefer keeping the answer if we must truncate
+    room = 200 - len(prefix)
+    if room < 1:
+        return f"Answer: {question['answer']}"[:200]
+    return prefix + body[: room - 1].rstrip() + "…"
+
+
 def send_intro(token: str, chat_id: str, seed: str, categories: list[str]) -> None:
     unique_cats = sorted(set(categories))
     text = (
         f"🧠 *SWE Architecture Quiz* — {seed}\n\n"
         f"10 questions covering: {', '.join(unique_cats)}\n"
-        f"Answer each poll. Tap the 💡 icon for explanations."
+        f"You can change your answer if wrong. "
+        f"Tap 💡 after answering to see the correct answer + explanation."
     )
     telegram_request(
         token,
@@ -98,9 +117,13 @@ def send_quiz_poll(token: str, chat_id: str, index: int, question: dict[str, Any
         "question": f"Q{index}/{QUESTIONS_PER_DAY} [{question['category']}]\n{question['question']}",
         "options": question["options"],
         "type": "quiz",
+        # Prefer new array field; keep singular for older Bot API compatibility
+        "correct_option_ids": [question["correct_option_id"]],
         "correct_option_id": question["correct_option_id"],
         "is_anonymous": True,
-        "explanation": question["explanation"],
+        # Default for quizzes is False — without this you get one locked attempt
+        "allows_revoting": True,
+        "explanation": build_explanation(question),
     }
     # Telegram question limit is 300 chars total
     if len(payload["question"]) > 300:

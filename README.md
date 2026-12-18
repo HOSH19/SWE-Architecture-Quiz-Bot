@@ -69,4 +69,4 @@ QUIZ_SEED=2026-03-18 python send_quiz.py
 1. Actions checks out the repo and installs dependencies
 2. `send_quiz.py` loads the bank and picks 10 questions using today's SGT date as the RNG seed
 3. Option order is shuffled per question
-4. An intro message plus 10 Telegram **quiz** polls are sent (correct answer + short explanation)
+4. An intro message plus 10 Telegram **quiz** polls are sent (revoting allowed; 💡 shows answer + explanation)
