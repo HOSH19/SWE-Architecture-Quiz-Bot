@@ -1,0 +1,1952 @@
+[
+  {
+    "id": "q001",
+    "category": "Postgres",
+    "question": "Which Postgres feature best prevents dirty reads across concurrent transactions?",
+    "options": [
+      "Isolation levels like Read Committed or Serializable",
+      "Connection pooling with PgBouncer in transaction mode",
+      "Table partitioning by hash on the primary key column",
+      "Materialized views refreshed on a fixed nightly schedule"
+    ],
+    "answer": "Isolation levels like Read Committed or Serializable",
+    "explanation": "Isolation levels control what concurrent txns may see."
+  },
+  {
+    "id": "q002",
+    "category": "Postgres",
+    "question": "When should you prefer a B-tree index over a GIN index in Postgres?",
+    "options": [
+      "Equality and range lookups on scalar columns",
+      "Full-text search across large unstructured documents",
+      "JSONB containment queries with nested key paths",
+      "Array overlap checks on multi-valued tag columns"
+    ],
+    "answer": "Equality and range lookups on scalar columns",
+    "explanation": "B-tree fits scalar equality/range; GIN fits composite types."
+  },
+  {
+    "id": "q003",
+    "category": "Postgres",
+    "question": "What does VACUUM primarily accomplish in PostgreSQL?",
+    "options": [
+      "Reclaim dead tuple space and update visibility maps",
+      "Rewrite all indexes into a single compressed segment",
+      "Promote hot standbys into the primary writer role",
+      "Serialize long-running analytical queries into batches"
+    ],
+    "answer": "Reclaim dead tuple space and update visibility maps",
+    "explanation": "VACUUM cleans dead rows and supports MVCC housekeeping."
+  },
+  {
+    "id": "q004",
+    "category": "Postgres",
+    "question": "Why might an EXPLAIN plan show a sequential scan despite an index existing?",
+    "options": [
+      "Planner estimates most rows match, so seq scan is cheaper",
+      "The index was created as UNIQUE so it cannot be used",
+      "Postgres never uses indexes inside READ COMMITTED mode",
+      "Foreign keys force sequential scans on referenced tables"
+    ],
+    "answer": "Planner estimates most rows match, so seq scan is cheaper",
+    "explanation": "Cost-based planner may prefer seq scan for large selectivity."
+  },
+  {
+    "id": "q005",
+    "category": "Postgres",
+    "question": "What is a common reason to use connection pooling in front of Postgres?",
+    "options": [
+      "Limit open backends and reuse short-lived client connections",
+      "Replace WAL shipping with synchronous application retries",
+      "Automatically shard tables across availability zones",
+      "Convert SQL queries into graph traversal execution plans"
+    ],
+    "answer": "Limit open backends and reuse short-lived client connections",
+    "explanation": "Pools reduce connection churn and cap backend processes."
+  },
+  {
+    "id": "q006",
+    "category": "Postgres",
+    "question": "Which statement about Postgres MVCC is accurate?",
+    "options": [
+      "Readers see a snapshot without blocking most writers",
+      "Writers always lock entire tables until commit completes",
+      "Readers must wait for any concurrent UPDATE to finish",
+      "Deletes physically remove rows before the txn commits"
+    ],
+    "answer": "Readers see a snapshot without blocking most writers",
+    "explanation": "MVCC lets readers use snapshots with minimal blocking."
+  },
+  {
+    "id": "q007",
+    "category": "Postgres",
+    "question": "When are Postgres partial indexes most useful?",
+    "options": [
+      "Queries repeatedly filter on the same selective predicate",
+      "Every column in a wide table must be covered by an index",
+      "You need cross-database joins between Postgres instances",
+      "You want to disable autovacuum on archival partitions"
+    ],
+    "answer": "Queries repeatedly filter on the same selective predicate",
+    "explanation": "Partial indexes index only rows matching a WHERE clause."
+  },
+  {
+    "id": "q008",
+    "category": "Postgres",
+    "question": "What is the main risk of using SELECT * in hot API paths?",
+    "options": [
+      "Extra I/O and payload size from unused wide columns",
+      "Postgres disables indexes whenever star selects appear",
+      "Transactions automatically escalate to Serializable mode",
+      "Foreign key checks are skipped for projection queries"
+    ],
+    "answer": "Extra I/O and payload size from unused wide columns",
+    "explanation": "Fetching unused columns wastes I/O and network bandwidth."
+  },
+  {
+    "id": "q009",
+    "category": "Postgres",
+    "question": "Which Postgres replication mode prioritizes zero data loss on failover?",
+    "options": [
+      "Synchronous replication waiting for standby acknowledgment",
+      "Async logical replication with deferred conflict resolution",
+      "File-based log shipping without streaming connections",
+      "Read replicas updated only via nightly dump restores"
+    ],
+    "answer": "Synchronous replication waiting for standby acknowledgment",
+    "explanation": "Sync replication waits for standby confirm before commit ack."
+  },
+  {
+    "id": "q010",
+    "category": "Postgres",
+    "question": "What does ON CONFLICT DO UPDATE implement in Postgres?",
+    "options": [
+      "Atomic upsert behavior for insert-or-update workflows",
+      "Automatic foreign-key cascade across partitioned tables",
+      "Deferred unique checks until the entire batch commits",
+      "Lock-free merges between two physical replica clusters"
+    ],
+    "answer": "Atomic upsert behavior for insert-or-update workflows",
+    "explanation": "ON CONFLICT enables idempotent upsert semantics."
+  },
+  {
+    "id": "q011",
+    "category": "Postgres",
+    "question": "Why can long-running transactions hurt Postgres performance?",
+    "options": [
+      "They delay vacuum cleanup of dead tuples for others",
+      "They force every query onto a single CPU core only",
+      "They disable WAL writes until the transaction ends",
+      "They convert all indexes into sequential-only scans"
+    ],
+    "answer": "They delay vacuum cleanup of dead tuples for others",
+    "explanation": "Old snapshots block vacuum, causing table bloat."
+  },
+  {
+    "id": "q012",
+    "category": "Postgres",
+    "question": "Which use case fits Postgres JSONB better than normalized tables alone?",
+    "options": [
+      "Semi-structured attributes that vary widely per row",
+      "Strict multi-row ACID transfers between bank accounts",
+      "High-volume append-only metrics needing compression",
+      "Graph shortest-path queries across social networks"
+    ],
+    "answer": "Semi-structured attributes that vary widely per row",
+    "explanation": "JSONB shines for flexible, document-like attributes."
+  },
+  {
+    "id": "q013",
+    "category": "Postgres",
+    "question": "What is a prepared statement mainly optimizing?",
+    "options": [
+      "Parse/plan reuse for repeated similar SQL shapes",
+      "Automatic sharding of large tables by primary key",
+      "Encryption of result sets at the storage layer",
+      "Conversion of JOINs into MapReduce job graphs"
+    ],
+    "answer": "Parse/plan reuse for repeated similar SQL shapes",
+    "explanation": "Prepared statements reuse planning for repeated queries."
+  },
+  {
+    "id": "q014",
+    "category": "Postgres",
+    "question": "When is table partitioning most beneficial in Postgres?",
+    "options": [
+      "Large tables queried mostly within partition key ranges",
+      "Tiny lookup tables that fit entirely in shared buffers",
+      "Any table that has more than two foreign key columns",
+      "Schemas that must avoid using indexes entirely"
+    ],
+    "answer": "Large tables queried mostly within partition key ranges",
+    "explanation": "Partition pruning helps when filters match partition keys."
+  },
+  {
+    "id": "q015",
+    "category": "Postgres",
+    "question": "What does a Postgres advisory lock typically provide?",
+    "options": [
+      "App-level mutual exclusion coordinated via the database",
+      "Automatic row compression for infrequently read pages",
+      "Guaranteed serializable isolation without extra config",
+      "Transparent failover between primary and standby nodes"
+    ],
+    "answer": "App-level mutual exclusion coordinated via the database",
+    "explanation": "Advisory locks are app-defined locks managed by Postgres."
+  },
+  {
+    "id": "q016",
+    "category": "MongoDB",
+    "question": "Which MongoDB data modeling pattern reduces multi-document transactions?",
+    "options": [
+      "Embed related data that is read and written together",
+      "Normalize every field into its own single-field collection",
+      "Store all documents as Base64 blobs in one collection",
+      "Rely only on MapReduce for every relational join need"
+    ],
+    "answer": "Embed related data that is read and written together",
+    "explanation": "Embedding keeps related reads/writes in one document."
+  },
+  {
+    "id": "q017",
+    "category": "MongoDB",
+    "question": "What is the primary role of a MongoDB replica set?",
+    "options": [
+      "Provide high availability and automatic primary election",
+      "Horizontally shard documents across geographic regions",
+      "Compile aggregation pipelines into native machine code",
+      "Replace indexes with compressed columnar storage files"
+    ],
+    "answer": "Provide high availability and automatic primary election",
+    "explanation": "Replica sets give HA via elections and secondary copies."
+  },
+  {
+    "id": "q018",
+    "category": "MongoDB",
+    "question": "When should you choose MongoDB sharding?",
+    "options": [
+      "Working set and write load exceed a single replica set",
+      "You only need nightly backups of a small dataset",
+      "All queries are exact _id lookups on tiny collections",
+      "You want to disable journaling for faster local tests"
+    ],
+    "answer": "Working set and write load exceed a single replica set",
+    "explanation": "Shard when one replica set cannot handle scale."
+  },
+  {
+    "id": "q019",
+    "category": "MongoDB",
+    "question": "Why is choosing a high-cardinality shard key important?",
+    "options": [
+      "It spreads writes evenly and avoids hot shards",
+      "It forces every query to become a collection scan",
+      "It disables replication acknowledgments on secondaries",
+      "It converts documents into fixed-width columnar rows"
+    ],
+    "answer": "It spreads writes evenly and avoids hot shards",
+    "explanation": "Poor shard keys create hotspots; cardinality helps balance."
+  },
+  {
+    "id": "q020",
+    "category": "MongoDB",
+    "question": "What does a covered query mean in MongoDB?",
+    "options": [
+      "The index alone satisfies the query without fetching docs",
+      "The query is automatically rewritten into a graph lookup",
+      "Results are encrypted before leaving the mongod process",
+      "The planner ignores indexes and uses only collection scans"
+    ],
+    "answer": "The index alone satisfies the query without fetching docs",
+    "explanation": "Covered queries are served entirely from index data."
+  },
+  {
+    "id": "q021",
+    "category": "MongoDB",
+    "question": "Which MongoDB write concern waits for majority replica acknowledgment?",
+    "options": [
+      "w: majority with journaling enabled on the voting set",
+      "w: 0 fire-and-forget without waiting for primary ack",
+      "w: 1 acknowledged only by an arbiter voting member",
+      "w: tag that targets a single hidden delayed secondary"
+    ],
+    "answer": "w: majority with journaling enabled on the voting set",
+    "explanation": "Majority write concern waits for most voting members."
+  },
+  {
+    "id": "q022",
+    "category": "MongoDB",
+    "question": "What is a common downside of unbounded document growth?",
+    "options": [
+      "Documents may hit the 16MB limit and fragment storage",
+      "Replica sets immediately stop accepting any new writes",
+      "Aggregation pipelines can no longer use memory at all",
+      "Shard keys are automatically rewritten to random UUIDs"
+    ],
+    "answer": "Documents may hit the 16MB limit and fragment storage",
+    "explanation": "Growing docs risk the size limit and storage inefficiency."
+  },
+  {
+    "id": "q023",
+    "category": "MongoDB",
+    "question": "When are multi-document ACID transactions most appropriate in MongoDB?",
+    "options": [
+      "Updates must stay atomic across several related documents",
+      "Every single-field read needs serializable snapshot locks",
+      "You only append telemetry events into a capped collection",
+      "Indexes need rebuilding without taking any write locks"
+    ],
+    "answer": "Updates must stay atomic across several related documents",
+    "explanation": "Use multi-doc txns when atomicity spans multiple docs."
+  },
+  {
+    "id": "q024",
+    "category": "MongoDB",
+    "question": "What does the aggregation framework primarily enable?",
+    "options": [
+      "Multi-stage data transformation pipelines inside MongoDB",
+      "Automatic conversion of collections into relational schemas",
+      "Client-side caching of query plans across microservices",
+      "Physical block-level replication to object storage only"
+    ],
+    "answer": "Multi-stage data transformation pipelines inside MongoDB",
+    "explanation": "Aggregation pipelines transform data in staged operators."
+  },
+  {
+    "id": "q025",
+    "category": "MongoDB",
+    "question": "Why might an app prefer the Bucket pattern for time-series in MongoDB?",
+    "options": [
+      "Fewer documents reduce index overhead for related samples",
+      "It forces every measurement into a separate collection",
+      "It removes the need for any time-based query filters",
+      "It guarantees exactly-once delivery across replica sets"
+    ],
+    "answer": "Fewer documents reduce index overhead for related samples",
+    "explanation": "Bucketing groups samples to cut document/index overhead."
+  },
+  {
+    "id": "q026",
+    "category": "MongoDB",
+    "question": "What is change streams commonly used for?",
+    "options": [
+      "Reacting to real-time collection changes in applications",
+      "Compressing WiredTiger cache pages during peak load",
+      "Generating synthetic shard keys from nested arrays",
+      "Replacing TLS with mutual authentication certificates"
+    ],
+    "answer": "Reacting to real-time collection changes in applications",
+    "explanation": "Change streams expose live oplog-derived data events."
+  },
+  {
+    "id": "q027",
+    "category": "MongoDB",
+    "question": "Which indexing choice helps case-insensitive text search workloads?",
+    "options": [
+      "Text indexes or collation-aware indexes on string fields",
+      "Only hashed indexes on every numeric measurement field",
+      "TTL indexes that expire documents after one millisecond",
+      "Partial indexes limited exclusively to binary blob fields"
+    ],
+    "answer": "Text indexes or collation-aware indexes on string fields",
+    "explanation": "Text/collation indexes support flexible string matching."
+  },
+  {
+    "id": "q028",
+    "category": "Redis",
+    "question": "What is Redis best suited for in typical app architectures?",
+    "options": [
+      "Low-latency caching, sessions, counters, and coordination",
+      "Long-term analytical warehouses with complex star schemas",
+      "Durable multi-petabyte blob archives across cold tiers",
+      "Primary system of record for multi-year financial ledgers"
+    ],
+    "answer": "Low-latency caching, sessions, counters, and coordination",
+    "explanation": "Redis excels at fast ephemeral and coordination workloads."
+  },
+  {
+    "id": "q029",
+    "category": "Redis",
+    "question": "Which eviction policy removes least-recently-used keys under memory pressure?",
+    "options": [
+      "allkeys-lru when maxmemory limit is reached",
+      "noeviction which rejects writes and never deletes keys",
+      "volatile-ttl which only expires keys without any LRU",
+      "allkeys-random that ignores access recency completely"
+    ],
+    "answer": "allkeys-lru when maxmemory limit is reached",
+    "explanation": "allkeys-lru evicts least recently used keys globally."
+  },
+  {
+    "id": "q030",
+    "category": "Redis",
+    "question": "What does Redis pipelining improve?",
+    "options": [
+      "Throughput by batching commands and reducing round trips",
+      "Durability by forcing fsync after every single command",
+      "Automatic sharding across unrelated Redis Cluster slots",
+      "Strong consistency between Redis and Postgres commits"
+    ],
+    "answer": "Throughput by batching commands and reducing round trips",
+    "explanation": "Pipelining cuts network RTT overhead for many commands."
+  },
+  {
+    "id": "q031",
+    "category": "Redis",
+    "question": "When is Redis Streams a better fit than a simple LIST?",
+    "options": [
+      "You need consumer groups and message acknowledgment",
+      "You only store a single boolean feature-flag value",
+      "You need ACID multi-key transactions across databases",
+      "You must persist blobs larger than cluster node memory"
+    ],
+    "answer": "You need consumer groups and message acknowledgment",
+    "explanation": "Streams support consumer groups and ack semantics."
+  },
+  {
+    "id": "q032",
+    "category": "Redis",
+    "question": "What is a common cache stampede mitigation pattern?",
+    "options": [
+      "Locking or probabilistic early refresh on hot key expiry",
+      "Disabling TTLs so every cache entry lives forever",
+      "Storing only one key in Redis for the entire service",
+      "Replacing Redis with synchronous disk-bound SQL joins"
+    ],
+    "answer": "Locking or probabilistic early refresh on hot key expiry",
+    "explanation": "Locks/soft TTL refresh prevent thundering herds."
+  },
+  {
+    "id": "q033",
+    "category": "Redis",
+    "question": "Why can Redis be risky as the sole durable source of truth?",
+    "options": [
+      "Data may be lost depending on persistence and failover setup",
+      "Redis cannot store integers without converting to strings",
+      "Single-threaded commands make all writes always fail",
+      "Cluster mode forbids any key expiration under all cases"
+    ],
+    "answer": "Data may be lost depending on persistence and failover setup",
+    "explanation": "Persistence/failover tradeoffs can still lose recent writes."
+  },
+  {
+    "id": "q034",
+    "category": "Redis",
+    "question": "What does Redis Cluster primarily provide?",
+    "options": [
+      "Horizontal sharding of keyspace across multiple nodes",
+      "Automatic SQL query planning for relational workloads",
+      "Multi-document ACID joins across heterogeneous stores",
+      "Compiled stored procedures executed inside Lua sandboxes"
+    ],
+    "answer": "Horizontal sharding of keyspace across multiple nodes",
+    "explanation": "Cluster partitions keys across hash slots on many nodes."
+  },
+  {
+    "id": "q035",
+    "category": "Redis",
+    "question": "Which Redis data structure fits leaderboards ranked by score?",
+    "options": [
+      "Sorted sets with member scores for ordered range queries",
+      "Bitmaps that only track presence of boolean feature flags",
+      "HyperLogLog sketches estimating unique visitor cardinality",
+      "Geohash keys that store only latitude without longitude"
+    ],
+    "answer": "Sorted sets with member scores for ordered range queries",
+    "explanation": "Sorted sets keep members ordered by numeric score."
+  },
+  {
+    "id": "q036",
+    "category": "Redis",
+    "question": "What is the purpose of Redis pub/sub in microservices?",
+    "options": [
+      "Broadcast ephemeral messages to subscribed listeners",
+      "Guarantee durable replay of every historical event forever",
+      "Persist large binary objects with object-lock semantics",
+      "Replace load balancers for TCP connection termination"
+    ],
+    "answer": "Broadcast ephemeral messages to subscribed listeners",
+    "explanation": "Pub/sub is fire-and-forget fanout, not durable queues."
+  },
+  {
+    "id": "q037",
+    "category": "Redis",
+    "question": "How do Redis transactions (MULTI/EXEC) differ from Postgres ACID txns?",
+    "options": [
+      "They queue commands and execute as one non-rolled-back batch",
+      "They provide full serializable isolation with predicate locks",
+      "They automatically retry aborted writes using MVCC snapshots",
+      "They span Redis and Postgres with two-phase commit by default"
+    ],
+    "answer": "They queue commands and execute as one non-rolled-back batch",
+    "explanation": "Redis MULTI/EXEC is atomic batching, not full SQL ACID."
+  },
+  {
+    "id": "q038",
+    "category": "Redis",
+    "question": "When should you use Redis as a distributed lock store carefully?",
+    "options": [
+      "Ensure lock TTLs, fencing tokens, and failure-mode safety",
+      "Assume SETNX alone is enough under all network partitions",
+      "Disable key expiration so locks can never be released",
+      "Store locks only in volatile LRU memory without any TTL"
+    ],
+    "answer": "Ensure lock TTLs, fencing tokens, and failure-mode safety",
+    "explanation": "Distributed locks need TTLs and correctness safeguards."
+  },
+  {
+    "id": "q039",
+    "category": "Redis",
+    "question": "What does AOF persistence emphasize compared with RDB snapshots?",
+    "options": [
+      "Finer-grained durability via an append-only command log",
+      "Smaller backup files by storing only compressed page images",
+      "Faster cold starts by skipping any replay of write history",
+      "Stronger multi-region active-active conflict-free merges"
+    ],
+    "answer": "Finer-grained durability via an append-only command log",
+    "explanation": "AOF logs writes for better durability than periodic RDB."
+  },
+  {
+    "id": "q040",
+    "category": "Redis",
+    "question": "Which pattern caches DB query results with a key that includes filters?",
+    "options": [
+      "Cache-aside with deterministic keys derived from query inputs",
+      "Write-through that bypasses the database for all mutations",
+      "Read-through only for binary large objects in object storage",
+      "Write-behind that never invalidates stale list responses"
+    ],
+    "answer": "Cache-aside with deterministic keys derived from query inputs",
+    "explanation": "Cache-aside keys should encode the query identity."
+  },
+  {
+    "id": "q041",
+    "category": "Redis",
+    "question": "What is a typical use of Redis for API rate limiting?",
+    "options": [
+      "Fixed/sliding window counters with per-key expiration",
+      "Storing full HTTP request bodies for later batch replay",
+      "Compiling OpenAPI schemas into Redis hash field layouts",
+      "Replacing TLS termination at the edge load balancer"
+    ],
+    "answer": "Fixed/sliding window counters with per-key expiration",
+    "explanation": "Counters + TTL windows are a common rate-limit design."
+  },
+  {
+    "id": "q042",
+    "category": "Redis",
+    "question": "Why might you prefer Redis hashes over many top-level string keys?",
+    "options": [
+      "Group related fields and reduce keyspace overhead together",
+      "Hashes always provide stronger durability than AOF mode",
+      "Hashes automatically replicate to every Postgres replica",
+      "String keys cannot store numeric values under any policy"
+    ],
+    "answer": "Group related fields and reduce keyspace overhead together",
+    "explanation": "Hashes pack related fields under one key efficiently."
+  },
+  {
+    "id": "q043",
+    "category": "MinIO",
+    "question": "What is MinIO primarily designed to provide?",
+    "options": [
+      "S3-compatible object storage for unstructured blobs",
+      "Low-latency relational joins across normalized schemas",
+      "In-memory sorted sets for real-time leaderboard scoring",
+      "Vector similarity search with HNSW graph indexes"
+    ],
+    "answer": "S3-compatible object storage for unstructured blobs",
+    "explanation": "MinIO is S3-compatible object storage for blobs."
+  },
+  {
+    "id": "q044",
+    "category": "MinIO",
+    "question": "Which access pattern fits object storage better than a relational DB?",
+    "options": [
+      "Large immutable files addressed by object keys/URLs",
+      "Highly selective multi-table transactional updates",
+      "Sub-millisecond counters incremented millions of times",
+      "Complex graph traversals with recursive CTE semantics"
+    ],
+    "answer": "Large immutable files addressed by object keys/URLs",
+    "explanation": "Object stores fit large blob put/get by key."
+  },
+  {
+    "id": "q045",
+    "category": "MinIO",
+    "question": "What does a pre-signed URL typically allow?",
+    "options": [
+      "Time-limited direct upload/download without sharing creds",
+      "Permanent admin access to every bucket in the cluster",
+      "Automatic conversion of objects into Postgres rows",
+      "Strong consistency checks across multi-region SQL nodes"
+    ],
+    "answer": "Time-limited direct upload/download without sharing creds",
+    "explanation": "Presigned URLs grant scoped temporary object access."
+  },
+  {
+    "id": "q046",
+    "category": "MinIO",
+    "question": "Why store object metadata in Postgres while blobs live in MinIO?",
+    "options": [
+      "Query rich metadata relationally while scaling blob bytes elsewhere",
+      "Postgres cannot store integers if MinIO is also deployed",
+      "MinIO requires SQL foreign keys for every object version",
+      "Object storage forbids HTTP range reads without a database"
+    ],
+    "answer": "Query rich metadata relationally while scaling blob bytes elsewhere",
+    "explanation": "Split metadata queries from bulky binary storage."
+  },
+  {
+    "id": "q047",
+    "category": "MinIO",
+    "question": "What is a common durability technique in object storage clusters?",
+    "options": [
+      "Erasure coding or replication across multiple drives/nodes",
+      "Single-disk append-only logs without any redundancy",
+      "Storing only object keys and discarding payload bytes",
+      "Relying on client retries as the only failure protection"
+    ],
+    "answer": "Erasure coding or replication across multiple drives/nodes",
+    "explanation": "Erasure coding/replication protect against disk/node loss."
+  },
+  {
+    "id": "q048",
+    "category": "MinIO",
+    "question": "When are multipart uploads preferred for MinIO/S3 objects?",
+    "options": [
+      "Large files that benefit from parallel chunked transfer",
+      "Tiny JSON documents under a few kilobytes each",
+      "Only when objects must be queryable with SQL JOIN syntax",
+      "Whenever you need ACID transactions across two buckets"
+    ],
+    "answer": "Large files that benefit from parallel chunked transfer",
+    "explanation": "Multipart helps large uploads resume and parallelize."
+  },
+  {
+    "id": "q049",
+    "category": "MinIO",
+    "question": "What should APIs avoid when serving private MinIO objects to browsers?",
+    "options": [
+      "Proxying huge files through app servers unnecessarily",
+      "Using HTTPS for all client-facing download endpoints",
+      "Validating user authorization before issuing access URLs",
+      "Setting reasonable expiration on temporary signed links"
+    ],
+    "answer": "Proxying huge files through app servers unnecessarily",
+    "explanation": "Prefer direct signed URLs over app-server byte proxying."
+  },
+  {
+    "id": "q050",
+    "category": "MinIO",
+    "question": "Which consistency expectation is typical for S3-style object GETs after PUT?",
+    "options": [
+      "Read-after-write for new objects in modern S3 semantics",
+      "Always stale reads for at least twenty-four hours",
+      "Strict serializable transactions across object mutations",
+      "Immediate cross-region linearizability for every listing"
+    ],
+    "answer": "Read-after-write for new objects in modern S3 semantics",
+    "explanation": "Modern S3 offers strong read-after-write for new objects."
+  },
+  {
+    "id": "q051",
+    "category": "MinIO",
+    "question": "What is a practical bucket organization strategy for multi-tenant apps?",
+    "options": [
+      "Prefix-by-tenant keys plus IAM/policy isolation boundaries",
+      "One shared global key with no tenant identifier at all",
+      "Store all tenants' files inside a single Redis string value",
+      "Disable versioning so deletes can never be audited later"
+    ],
+    "answer": "Prefix-by-tenant keys plus IAM/policy isolation boundaries",
+    "explanation": "Prefixes + policies isolate tenants in object stores."
+  },
+  {
+    "id": "q052",
+    "category": "MinIO",
+    "question": "Why enable object versioning in MinIO/S3 for critical assets?",
+    "options": [
+      "Recover from overwrites/deletes and support audit trails",
+      "Automatically run SQL analytics on every binary upload",
+      "Convert images into vector embeddings during PUT requests",
+      "Eliminate the need for any application-level auth checks"
+    ],
+    "answer": "Recover from overwrites/deletes and support audit trails",
+    "explanation": "Versioning protects against accidental overwrite/delete."
+  },
+  {
+    "id": "q053",
+    "category": "Qdrant",
+    "question": "What is Qdrant primarily used for in modern app stacks?",
+    "options": [
+      "Storing vectors and running similarity search queries",
+      "Executing multi-row SQL transactions with foreign keys",
+      "Serving static frontend bundles over a CDN edge cache",
+      "Terminating TLS and balancing TCP connections at L4"
+    ],
+    "answer": "Storing vectors and running similarity search queries",
+    "explanation": "Qdrant is a vector database for similarity search."
+  },
+  {
+    "id": "q054",
+    "category": "Qdrant",
+    "question": "Which index family is commonly associated with approximate nearest neighbor search?",
+    "options": [
+      "HNSW graphs trading recall for much lower query latency",
+      "B-tree indexes optimized only for strict equality matches",
+      "Bitmap indexes designed solely for low-cardinality flags",
+      "GiST indexes used exclusively for relational foreign keys"
+    ],
+    "answer": "HNSW graphs trading recall for much lower query latency",
+    "explanation": "HNSW is a popular ANN index for vector search."
+  },
+  {
+    "id": "q055",
+    "category": "Qdrant",
+    "question": "Why store payload metadata alongside vectors in Qdrant?",
+    "options": [
+      "Filter search results by business attributes efficiently",
+      "Replace the need for any embedding model at query time",
+      "Convert cosine similarity into exact relational joins",
+      "Guarantee ACID updates across Postgres and object storage"
+    ],
+    "answer": "Filter search results by business attributes efficiently",
+    "explanation": "Payloads enable filtered vector retrieval."
+  },
+  {
+    "id": "q056",
+    "category": "Qdrant",
+    "question": "What does cosine similarity emphasize between two embedding vectors?",
+    "options": [
+      "Directional alignment rather than absolute vector magnitude",
+      "Exact string equality of the original source documents",
+      "Byte-for-byte identity of compressed object storage keys",
+      "Transactional ordering of writes across sharded replicas"
+    ],
+    "answer": "Directional alignment rather than absolute vector magnitude",
+    "explanation": "Cosine focuses on angle/direction between vectors."
+  },
+  {
+    "id": "q057",
+    "category": "Qdrant",
+    "question": "When is exact nearest neighbor search often impractical?",
+    "options": [
+      "High-dimensional datasets where brute force is too slow",
+      "Tiny toy collections that fit in a few megabytes total",
+      "One-dimensional sorted integers with binary search needs",
+      "Primary-key lookups against a uniquely indexed SQL table"
+    ],
+    "answer": "High-dimensional datasets where brute force is too slow",
+    "explanation": "ANN approximates neighbors because exact search is costly."
+  },
+  {
+    "id": "q058",
+    "category": "Qdrant",
+    "question": "What is a typical ingestion pipeline into a vector database?",
+    "options": [
+      "Chunk text, embed chunks, upsert vectors with payloads",
+      "Store raw PDFs as SQL rows without any transformation",
+      "Hash documents into Redis bitmaps for leaderboard ranks",
+      "Convert embeddings into MinIO multipart upload parts only"
+    ],
+    "answer": "Chunk text, embed chunks, upsert vectors with payloads",
+    "explanation": "Chunk → embed → upsert is the standard vector ingest path."
+  },
+  {
+    "id": "q059",
+    "category": "Qdrant",
+    "question": "Why might hybrid search combine keyword and vector retrieval?",
+    "options": [
+      "Blend lexical precision with semantic similarity signals",
+      "Eliminate embeddings so only BM25 scores are ever used",
+      "Force every query to scan the entire unreplicated corpus",
+      "Replace rerankers with random sampling of candidate docs"
+    ],
+    "answer": "Blend lexical precision with semantic similarity signals",
+    "explanation": "Hybrid search mixes keyword and semantic relevance."
+  },
+  {
+    "id": "q060",
+    "category": "Qdrant",
+    "question": "What problem can poor chunking cause in vector search quality?",
+    "options": [
+      "Chunks lack enough context or mix unrelated topics",
+      "Qdrant refuses to store payloads larger than eight bytes",
+      "Cosine similarity becomes undefined for unit-length vectors",
+      "HNSW graphs can only index exactly one vector forever"
+    ],
+    "answer": "Chunks lack enough context or mix unrelated topics",
+    "explanation": "Bad chunks produce weak or noisy embeddings."
+  },
+  {
+    "id": "q061",
+    "category": "Qdrant",
+    "question": "Which metric is often used when embeddings are L2-normalized?",
+    "options": [
+      "Cosine similarity or equivalently inner product scoring",
+      "Levenshtein edit distance between raw UTF-8 strings",
+      "Haversine distance between geographic coordinate pairs",
+      "Jaccard similarity over posting-list integer doc IDs"
+    ],
+    "answer": "Cosine similarity or equivalently inner product scoring",
+    "explanation": "Normalized vectors make cosine ~ dot product."
+  },
+  {
+    "id": "q062",
+    "category": "Qdrant",
+    "question": "What is a collection in Qdrant conceptually closest to?",
+    "options": [
+      "A named vector dataset with shared schema/config",
+      "A Postgres WAL segment used only for crash recovery",
+      "A Redis pub/sub channel for ephemeral fanout messages",
+      "A load-balancer backend pool of healthy HTTP targets"
+    ],
+    "answer": "A named vector dataset with shared schema/config",
+    "explanation": "Collections group vectors under one configuration."
+  },
+  {
+    "id": "q063",
+    "category": "Qdrant",
+    "question": "Why re-embed and re-index when switching embedding models?",
+    "options": [
+      "Vector spaces from different models are not comparable",
+      "Qdrant deletes all payloads whenever a model name changes",
+      "HNSW requires identical text chunk lengths for all docs",
+      "Cosine similarity only works for models trained on images"
+    ],
+    "answer": "Vector spaces from different models are not comparable",
+    "explanation": "Different models live in incompatible embedding spaces."
+  },
+  {
+    "id": "q064",
+    "category": "Qdrant",
+    "question": "What does filtered vector search help enforce in multi-tenant apps?",
+    "options": [
+      "Tenant isolation by constraining results to allowed payloads",
+      "Automatic encryption of embeddings with per-query keys",
+      "Conversion of ANN results into strongly consistent SQL rows",
+      "Guaranteed global ordering of inserts across all tenants"
+    ],
+    "answer": "Tenant isolation by constraining results to allowed payloads",
+    "explanation": "Filters keep retrieval within tenant/authorization bounds."
+  },
+  {
+    "id": "q065",
+    "category": "Load Balancing",
+    "question": "What is the main purpose of a load balancer in front of app servers?",
+    "options": [
+      "Distribute traffic and improve availability across backends",
+      "Persist relational rows with multi-version concurrency control",
+      "Train embedding models for semantic document retrieval",
+      "Compile TypeScript bundles for edge CDN distribution"
+    ],
+    "answer": "Distribute traffic and improve availability across backends",
+    "explanation": "LBs spread load and hide individual instance failures."
+  },
+  {
+    "id": "q066",
+    "category": "Load Balancing",
+    "question": "Which layer-7 capability distinguishes many reverse proxies from pure L4 LBs?",
+    "options": [
+      "HTTP routing by path, host header, and request content",
+      "Only forwarding raw TCP bytes without inspecting protocols",
+      "Storing durable object versions with erasure-coded disks",
+      "Executing SQL joins across sharded relational partitions"
+    ],
+    "answer": "HTTP routing by path, host header, and request content",
+    "explanation": "L7 proxies understand HTTP and can route on request fields."
+  },
+  {
+    "id": "q067",
+    "category": "Load Balancing",
+    "question": "What does a health check enable for load-balanced backends?",
+    "options": [
+      "Remove unhealthy instances from the active serving pool",
+      "Automatically rewrite application business logic at runtime",
+      "Guarantee exactly-once processing for all POST requests",
+      "Convert WebSocket streams into synchronous SQL batches"
+    ],
+    "answer": "Remove unhealthy instances from the active serving pool",
+    "explanation": "Health checks take bad nodes out of rotation."
+  },
+  {
+    "id": "q068",
+    "category": "Load Balancing",
+    "question": "When is sticky session (session affinity) most often needed?",
+    "options": [
+      "Server-local session state is not yet externalized",
+      "All APIs are fully stateless and cache nothing in memory",
+      "Clients only perform idempotent CDN-cached GET requests",
+      "Authentication is handled exclusively by signed JWTs"
+    ],
+    "answer": "Server-local session state is not yet externalized",
+    "explanation": "Affinity helps when in-memory session state still exists."
+  },
+  {
+    "id": "q069",
+    "category": "Load Balancing",
+    "question": "What is a common benefit of least-connections balancing?",
+    "options": [
+      "Prefer backends with fewer active connections under uneven load",
+      "Always send every request to the single oldest server",
+      "Hash only on URL path while ignoring connection counts",
+      "Disable health checks to keep drained nodes receiving traffic"
+    ],
+    "answer": "Prefer backends with fewer active connections under uneven load",
+    "explanation": "Least-connections favors currently lighter backends."
+  },
+  {
+    "id": "q070",
+    "category": "Load Balancing",
+    "question": "Why terminate TLS at the load balancer in many architectures?",
+    "options": [
+      "Centralize certificates and reduce crypto work on app nodes",
+      "Eliminate the need for HTTPS between users and the edge",
+      "Force every microservice to re-encrypt with unique root CAs",
+      "Replace authentication with open anonymous TCP forwarding"
+    ],
+    "answer": "Centralize certificates and reduce crypto work on app nodes",
+    "explanation": "Edge TLS termination simplifies certs and offloads CPU."
+  },
+  {
+    "id": "q071",
+    "category": "Load Balancing",
+    "question": "What problem can arise from load balancing without connection draining?",
+    "options": [
+      "In-flight requests fail when instances are deregistered abruptly",
+      "Health checks start passing even when processes are stopped",
+      "DNS TTLs become infinite and never refresh client caches",
+      "Round-robin turns into consistent hashing automatically"
+    ],
+    "answer": "In-flight requests fail when instances are deregistered abruptly",
+    "explanation": "Draining lets active requests finish before shutdown."
+  },
+  {
+    "id": "q072",
+    "category": "Load Balancing",
+    "question": "Which algorithm maps clients to backends using a hash of a key?",
+    "options": [
+      "Consistent hashing for stable assignment as nodes change",
+      "Random choice that reshuffles every backend on each packet",
+      "Strict FIFO queueing that ignores backend capacity signals",
+      "Broadcast replication of every request to all servers"
+    ],
+    "answer": "Consistent hashing for stable assignment as nodes change",
+    "explanation": "Consistent hashing keeps key→node mapping stable."
+  },
+  {
+    "id": "q073",
+    "category": "Load Balancing",
+    "question": "What is an active-passive load balancing / failover pattern?",
+    "options": [
+      "Standby takes traffic only when the active path fails",
+      "All nodes always receive an equal share of live traffic",
+      "Requests are duplicated to every replica for voting",
+      "Clients bypass the LB and hardcode a single IP forever"
+    ],
+    "answer": "Standby takes traffic only when the active path fails",
+    "explanation": "Active-passive keeps a hot standby for failover."
+  },
+  {
+    "id": "q074",
+    "category": "Load Balancing",
+    "question": "Why might you place an API gateway in addition to an L4 load balancer?",
+    "options": [
+      "Add auth, rate limits, and request transformation at L7",
+      "Replace databases with in-memory key-value caches only",
+      "Store vector embeddings for approximate neighbor queries",
+      "Provide erasure-coded durability for uploaded media blobs"
+    ],
+    "answer": "Add auth, rate limits, and request transformation at L7",
+    "explanation": "API gateways add cross-cutting HTTP policy features."
+  },
+  {
+    "id": "q075",
+    "category": "Load Balancing",
+    "question": "What does blue-green deployment typically rely on at the LB?",
+    "options": [
+      "Switch traffic from the old pool to the new healthy pool",
+      "Keep both colors permanently offline until manual reboot",
+      "Hash users randomly without any readiness verification",
+      "Delete old instances before the new pool passes checks"
+    ],
+    "answer": "Switch traffic from the old pool to the new healthy pool",
+    "explanation": "LBs flip traffic between blue and green target groups."
+  },
+  {
+    "id": "q076",
+    "category": "Load Balancing",
+    "question": "Which metric often indicates an overloaded upstream behind a proxy?",
+    "options": [
+      "Rising 5xx rates, latency, and saturated connection counts",
+      "Decreasing DNS TTL values on the public apex domain",
+      "Lower CPU usage combined with empty request queues",
+      "Fewer TLS handshakes while successful 2xx rates climb"
+    ],
+    "answer": "Rising 5xx rates, latency, and saturated connection counts",
+    "explanation": "Errors, latency, and saturation signal upstream overload."
+  },
+  {
+    "id": "q077",
+    "category": "API Design",
+    "question": "What makes a REST endpoint safer to retry after network timeouts?",
+    "options": [
+      "Idempotent semantics so repeats do not duplicate effects",
+      "Random side effects executed on every identical request",
+      "Server state changes that ignore client-supplied keys",
+      "Responses that omit status codes and only return blobs"
+    ],
+    "answer": "Idempotent semantics so repeats do not duplicate effects",
+    "explanation": "Idempotency makes retries safe after uncertain failures."
+  },
+  {
+    "id": "q078",
+    "category": "API Design",
+    "question": "Which HTTP status best signals a malformed client request body?",
+    "options": [
+      "400 Bad Request for syntactically/semantically invalid input",
+      "401 Unauthorized when credentials are missing or invalid",
+      "503 Service Unavailable during temporary upstream outages",
+      "301 Moved Permanently for relocated resource URLs"
+    ],
+    "answer": "400 Bad Request for syntactically/semantically invalid input",
+    "explanation": "400 indicates the client sent a bad request."
+  },
+  {
+    "id": "q079",
+    "category": "API Design",
+    "question": "What is the main benefit of cursor-based pagination over naive OFFSET?",
+    "options": [
+      "Stable traversal performance as deep pages grow large",
+      "Guaranteed total counts without scanning matching rows",
+      "Automatic cache invalidation across every CDN edge",
+      "Stronger ACID isolation than database transactions provide"
+    ],
+    "answer": "Stable traversal performance as deep pages grow large",
+    "explanation": "Cursors avoid costly deep OFFSET scans."
+  },
+  {
+    "id": "q080",
+    "category": "API Design",
+    "question": "When are webhooks preferable to clients constantly polling?",
+    "options": [
+      "Servers should push event notifications as they occur",
+      "Clients need sub-millisecond local memory reads only",
+      "All data fits in one response smaller than one kilobyte",
+      "Authentication must be disabled for public anonymous access"
+    ],
+    "answer": "Servers should push event notifications as they occur",
+    "explanation": "Webhooks push events instead of busy polling."
+  },
+  {
+    "id": "q081",
+    "category": "API Design",
+    "question": "What does an idempotency key header typically protect against?",
+    "options": [
+      "Duplicate processing of retried POST/payment requests",
+      "Slow queries caused by missing relational foreign indexes",
+      "TLS certificate expiry on the edge load balancer nodes",
+      "Embedding drift after changing vector model versions"
+    ],
+    "answer": "Duplicate processing of retried POST/payment requests",
+    "explanation": "Idempotency keys dedupe retried creating operations."
+  },
+  {
+    "id": "q082",
+    "category": "API Design",
+    "question": "Which practice improves API backward compatibility?",
+    "options": [
+      "Add optional fields; avoid removing or redefining existing ones",
+      "Rename response keys freely without publishing a new version",
+      "Change enum meanings silently while keeping the same strings",
+      "Delete undocumented fields that some clients already parse"
+    ],
+    "answer": "Add optional fields; avoid removing or redefining existing ones",
+    "explanation": "Additive optional changes preserve older clients."
+  },
+  {
+    "id": "q083",
+    "category": "API Design",
+    "question": "What is a common reason to choose gRPC over JSON REST?",
+    "options": [
+      "Efficient typed contracts and streaming between services",
+      "Easier direct consumption from unknown browser scripts",
+      "Human-readable payloads for every public mobile client",
+      "Built-in object storage for multipart media uploads"
+    ],
+    "answer": "Efficient typed contracts and streaming between services",
+    "explanation": "gRPC offers protobuf efficiency and first-class streaming."
+  },
+  {
+    "id": "q084",
+    "category": "API Design",
+    "question": "Why return problem details / structured error bodies from APIs?",
+    "options": [
+      "Clients can programmatically handle typed failure causes",
+      "Browsers will automatically retry until the error disappears",
+      "Load balancers convert all errors into successful 200s",
+      "Databases unlock rows only when error JSON is present"
+    ],
+    "answer": "Clients can programmatically handle typed failure causes",
+    "explanation": "Structured errors enable reliable client-side handling."
+  },
+  {
+    "id": "q085",
+    "category": "API Design",
+    "question": "What does rate limiting at the API edge primarily protect?",
+    "options": [
+      "Backend capacity and fairness against abusive request bursts",
+      "Disk durability of object versions in cold storage tiers",
+      "Correctness of HNSW recall for vector similarity queries",
+      "Atomicity of multi-document MongoDB transactions only"
+    ],
+    "answer": "Backend capacity and fairness against abusive request bursts",
+    "explanation": "Rate limits shield backends and keep tenancy fair."
+  },
+  {
+    "id": "q086",
+    "category": "API Design",
+    "question": "When is eventual consistency an acceptable API guarantee?",
+    "options": [
+      "Clients can tolerate briefly stale reads after updates",
+      "Bank transfers must never show intermediate account states",
+      "Unique inventory units require linearizable stock counts",
+      "Leader election must observe a single global lock holder"
+    ],
+    "answer": "Clients can tolerate briefly stale reads after updates",
+    "explanation": "Eventual consistency fits many non-critical read paths."
+  },
+  {
+    "id": "q087",
+    "category": "API Design",
+    "question": "What is the purpose of an API contract test suite?",
+    "options": [
+      "Verify providers still honor consumer-expected schemas",
+      "Replace load tests that measure latency under saturation",
+      "Prove cryptographic integrity of every TLS certificate",
+      "Generate vector embeddings for each OpenAPI path item"
+    ],
+    "answer": "Verify providers still honor consumer-expected schemas",
+    "explanation": "Contract tests catch breaking provider/consumer mismatches."
+  },
+  {
+    "id": "q088",
+    "category": "API Design",
+    "question": "Which caching header helps clients/proxies reuse representations?",
+    "options": [
+      "ETag/If-None-Match for conditional revalidation flows",
+      "Authorization bearer tokens embedded in query strings",
+      "Transfer-Encoding chunked forced on every tiny response",
+      "Connection: close required for all keep-alive sessions"
+    ],
+    "answer": "ETag/If-None-Match for conditional revalidation flows",
+    "explanation": "ETags enable efficient cache revalidation."
+  },
+  {
+    "id": "q089",
+    "category": "API Design",
+    "question": "What risk does exposing internal entity IDs sequentially create?",
+    "options": [
+      "Resource enumeration and predictable object discovery",
+      "Automatic expiration of Redis keys used for sessions",
+      "Inability to store foreign keys in relational tables",
+      "Mandatory use of GraphQL for every public endpoint"
+    ],
+    "answer": "Resource enumeration and predictable object discovery",
+    "explanation": "Sequential IDs can be guessed and scraped."
+  },
+  {
+    "id": "q090",
+    "category": "API Design",
+    "question": "Why prefer explicit request timeouts and deadlines in service calls?",
+    "options": [
+      "Prevent cascading latency when downstreams stall",
+      "Force every RPC to use unbounded blocking waits",
+      "Disable circuit breakers during regional failovers",
+      "Guarantee retries continue forever without backoff"
+    ],
+    "answer": "Prevent cascading latency when downstreams stall",
+    "explanation": "Deadlines stop stalled dependencies from hanging callers."
+  },
+  {
+    "id": "q091",
+    "category": "API Design",
+    "question": "What is a BFF (Backend for Frontend) intended to solve?",
+    "options": [
+      "Tailor APIs to specific client UX needs without overfetching",
+      "Replace all databases with a single shared Redis cluster",
+      "Eliminate authentication by serving only static assets",
+      "Merge object storage and vector search into one protocol"
+    ],
+    "answer": "Tailor APIs to specific client UX needs without overfetching",
+    "explanation": "BFFs adapt backend data shapes to each client type."
+  },
+  {
+    "id": "q092",
+    "category": "Frontend",
+    "question": "What problem does client-side state management mainly address?",
+    "options": [
+      "Coordinating UI data across components as users interact",
+      "Persisting multi-petabyte blobs with erasure coding",
+      "Electing a Postgres primary during automated failover",
+      "Sharding Redis Cluster hash slots across availability zones"
+    ],
+    "answer": "Coordinating UI data across components as users interact",
+    "explanation": "State libraries sync shared UI data and updates."
+  },
+  {
+    "id": "q093",
+    "category": "Frontend",
+    "question": "When is server-side rendering (SSR) often preferred?",
+    "options": [
+      "Faster first paint and better SEO for content-heavy pages",
+      "Avoiding any HTML generation before hydration completes",
+      "Running all business rules exclusively inside CSS modules",
+      "Replacing HTTPS with plaintext asset delivery on CDNs"
+    ],
+    "answer": "Faster first paint and better SEO for content-heavy pages",
+    "explanation": "SSR helps initial load and crawlable content."
+  },
+  {
+    "id": "q094",
+    "category": "Frontend",
+    "question": "What does code splitting improve in large SPAs?",
+    "options": [
+      "Initial bundle size by loading routes/features on demand",
+      "Database isolation levels for concurrent user sessions",
+      "Durability guarantees of Redis AOF fsync policies",
+      "Exact recall of brute-force vector neighbor search"
+    ],
+    "answer": "Initial bundle size by loading routes/features on demand",
+    "explanation": "Code splitting defers unused JS until needed."
+  },
+  {
+    "id": "q095",
+    "category": "Frontend",
+    "question": "Why put a CDN in front of static frontend assets?",
+    "options": [
+      "Serve cached files from edge locations closer to users",
+      "Execute multi-document ACID transactions at the edge",
+      "Train ranking models on every asset request in real time",
+      "Replace origin authentication with open anonymous writes"
+    ],
+    "answer": "Serve cached files from edge locations closer to users",
+    "explanation": "CDNs cache static assets near users for speed."
+  },
+  {
+    "id": "q096",
+    "category": "Frontend",
+    "question": "What is optimistic UI update a tradeoff for?",
+    "options": [
+      "Snappier UX while accepting temporary inconsistency risk",
+      "Stronger linearizability than the backend can provide",
+      "Guaranteed rollback without any compensating actions",
+      "Elimination of all network requests to the API layer"
+    ],
+    "answer": "Snappier UX while accepting temporary inconsistency risk",
+    "explanation": "Optimistic UI assumes success then reconciles errors."
+  },
+  {
+    "id": "q097",
+    "category": "Frontend",
+    "question": "Which practice reduces XSS risk in web frontends?",
+    "options": [
+      "Escape/sanitize untrusted HTML and avoid unsafe sinks",
+      "Disable CSP so inline scripts can run without hashes",
+      "Store JWTs in predictable global URL query parameters",
+      "Render user HTML with unchecked innerHTML everywhere"
+    ],
+    "answer": "Escape/sanitize untrusted HTML and avoid unsafe sinks",
+    "explanation": "Output encoding and CSP reduce XSS exposure."
+  },
+  {
+    "id": "q098",
+    "category": "Frontend",
+    "question": "What is the core idea behind a micro-frontend architecture?",
+    "options": [
+      "Independently deploy UI slices owned by different teams",
+      "Compile all apps into one unavoidable monolithic bundle",
+      "Force every screen to share a single global CSS file only",
+      "Move all rendering into stored procedures inside Postgres"
+    ],
+    "answer": "Independently deploy UI slices owned by different teams",
+    "explanation": "Micro-frontends split UI ownership and deployment."
+  },
+  {
+    "id": "q099",
+    "category": "Frontend",
+    "question": "Why keep secrets like API private keys out of frontend bundles?",
+    "options": [
+      "Anything shipped to browsers can be extracted by users",
+      "Browsers automatically encrypt all JS constants at rest",
+      "Webpack removes string literals before network delivery",
+      "CORS blocks every attempt to read bundled source maps"
+    ],
+    "answer": "Anything shipped to browsers can be extracted by users",
+    "explanation": "Client bundles are public; secrets belong on the server."
+  },
+  {
+    "id": "q100",
+    "category": "Frontend",
+    "question": "What does hydration refer to in SSR frameworks?",
+    "options": [
+      "Attaching client JS interactivity to server-rendered HTML",
+      "Compressing images into next-gen formats at request time",
+      "Migrating Redis keys into Postgres JSONB document columns",
+      "Rebalancing load-balancer pools after a blue-green switch"
+    ],
+    "answer": "Attaching client JS interactivity to server-rendered HTML",
+    "explanation": "Hydration makes SSR HTML interactive on the client."
+  },
+  {
+    "id": "q101",
+    "category": "Frontend",
+    "question": "When are websockets a better fit than short polling for UIs?",
+    "options": [
+      "Server must push frequent updates over a persistent channel",
+      "Clients only need one request per full page navigation",
+      "All data is immutable and cacheable for many days",
+      "Payloads are huge files better served via object storage"
+    ],
+    "answer": "Server must push frequent updates over a persistent channel",
+    "explanation": "WebSockets suit low-latency bidirectional update streams."
+  },
+  {
+    "id": "q102",
+    "category": "Frontend",
+    "question": "What is a common reason to use React Query / SWR-style libraries?",
+    "options": [
+      "Cache, revalidate, and dedupe server state in the client",
+      "Replace Postgres with an in-browser SQL query engine",
+      "Perform erasure coding across CDN edge POPs",
+      "Train local embedding models without a backend GPU"
+    ],
+    "answer": "Cache, revalidate, and dedupe server state in the client",
+    "explanation": "They manage async server-state caching and refresh."
+  },
+  {
+    "id": "q103",
+    "category": "Frontend",
+    "question": "Which frontend performance metric tracks visual load usefulness?",
+    "options": [
+      "LCP/INP-style vitals measuring render and interactivity",
+      "Postgres vacuum lag on the primary writer instance",
+      "Redis eviction counts under the allkeys-lru policy",
+      "Qdrant HNSW rebuild duration after bulk upsert jobs"
+    ],
+    "answer": "LCP/INP-style vitals measuring render and interactivity",
+    "explanation": "Web vitals capture user-perceived frontend performance."
+  },
+  {
+    "id": "q104",
+    "category": "Background Jobs",
+    "question": "Why move slow work off the request/response path?",
+    "options": [
+      "Keep API latency low while processing asynchronously",
+      "Guarantee stronger serializability than the database offers",
+      "Eliminate the need for retries when workers crash",
+      "Make every user action require a multi-phase commit"
+    ],
+    "answer": "Keep API latency low while processing asynchronously",
+    "explanation": "Async jobs protect interactive latency SLAs."
+  },
+  {
+    "id": "q105",
+    "category": "Background Jobs",
+    "question": "What does at-least-once delivery imply for consumers?",
+    "options": [
+      "Handlers must be idempotent because duplicates can occur",
+      "Each message is processed exactly one time worldwide",
+      "Failed messages are silently dropped without dead letters",
+      "Ordering is globally total across all partitions forever"
+    ],
+    "answer": "Handlers must be idempotent because duplicates can occur",
+    "explanation": "At-least-once means prepare for duplicate processing."
+  },
+  {
+    "id": "q106",
+    "category": "Background Jobs",
+    "question": "When are dead-letter queues useful?",
+    "options": [
+      "Isolate poison messages after repeated processing failures",
+      "Speed up successful jobs by skipping acknowledgment steps",
+      "Convert all queues into broadcast pub/sub channels only",
+      "Store large media binaries instead of using object storage"
+    ],
+    "answer": "Isolate poison messages after repeated processing failures",
+    "explanation": "DLQs capture repeatedly failing messages for inspection."
+  },
+  {
+    "id": "q107",
+    "category": "Background Jobs",
+    "question": "What is a common benefit of exponential backoff with jitter?",
+    "options": [
+      "Reduce synchronized retry storms after shared outages",
+      "Ensure every retry happens at the exact same timestamp",
+      "Disable circuit breakers while errors are still elevated",
+      "Force workers to process jobs without any visibility timeout"
+    ],
+    "answer": "Reduce synchronized retry storms after shared outages",
+    "explanation": "Jittered backoff prevents thundering-herd retries."
+  },
+  {
+    "id": "q108",
+    "category": "Background Jobs",
+    "question": "Why include a visibility timeout in queue systems?",
+    "options": [
+      "Hide in-flight messages until ack or timeout redelivery",
+      "Encrypt message bodies with rotating per-consumer keys",
+      "Guarantee FIFO order across unrelated tenant workloads",
+      "Compress payloads before they reach object storage tiers"
+    ],
+    "answer": "Hide in-flight messages until ack or timeout redelivery",
+    "explanation": "Visibility timeouts support retry after worker failure."
+  },
+  {
+    "id": "q109",
+    "category": "Background Jobs",
+    "question": "Which workload fits a scheduled cron worker well?",
+    "options": [
+      "Periodic cleanup, digests, and reconciliation sweeps",
+      "Sub-millisecond trading decisions on every market tick",
+      "Interactive autocomplete for each keystroke in a UI",
+      "TLS handshakes terminating at the edge load balancer"
+    ],
+    "answer": "Periodic cleanup, digests, and reconciliation sweeps",
+    "explanation": "Cron suits recurring batch/maintenance style work."
+  },
+  {
+    "id": "q110",
+    "category": "Background Jobs",
+    "question": "What problem do job priorities help address?",
+    "options": [
+      "Urgent tasks should leapfrog large backlogs of bulk work",
+      "All messages must share one global exactly-once cursor",
+      "Workers should ignore payloads and only count messages",
+      "Queues should replace databases as systems of record"
+    ],
+    "answer": "Urgent tasks should leapfrog large backlogs of bulk work",
+    "explanation": "Priorities let critical jobs run ahead of bulk jobs."
+  },
+  {
+    "id": "q111",
+    "category": "Background Jobs",
+    "question": "Why persist job payloads rather than only holding them in process memory?",
+    "options": [
+      "Survive worker crashes and enable controlled retries",
+      "Make jobs faster by skipping serialization entirely",
+      "Avoid needing idempotency keys for payment side effects",
+      "Guarantee that consumers never see duplicate deliveries"
+    ],
+    "answer": "Survive worker crashes and enable controlled retries",
+    "explanation": "Durable queues keep work safe across process failures."
+  },
+  {
+    "id": "q112",
+    "category": "Background Jobs",
+    "question": "What is a saga pattern used for across services?",
+    "options": [
+      "Coordinate multi-step workflows with compensating actions",
+      "Provide single-database ACID transactions for all services",
+      "Replace message queues with synchronous nested RPC only",
+      "Guarantee linearizable reads without any consensus system"
+    ],
+    "answer": "Coordinate multi-step workflows with compensating actions",
+    "explanation": "Sagas manage distributed steps via compensations."
+  },
+  {
+    "id": "q113",
+    "category": "Background Jobs",
+    "question": "When should you prefer a work queue over pub/sub fanout?",
+    "options": [
+      "Each message should be processed by one competing consumer",
+      "Every listener must receive a copy of each event",
+      "You only need ephemeral fire-and-forget notifications",
+      "Ordering across all topics is more important than delivery"
+    ],
+    "answer": "Each message should be processed by one competing consumer",
+    "explanation": "Work queues compete; pub/sub broadcasts to subscribers."
+  },
+  {
+    "id": "q114",
+    "category": "Background Jobs",
+    "question": "What does backpressure protect in asynchronous pipelines?",
+    "options": [
+      "Prevent producers from overwhelming slower consumers",
+      "Force infinite buffering so no messages are ever delayed",
+      "Disable acknowledgments to maximize apparent throughput",
+      "Convert all failures into successful no-op completions"
+    ],
+    "answer": "Prevent producers from overwhelming slower consumers",
+    "explanation": "Backpressure slows producers when consumers lag."
+  },
+  {
+    "id": "q115",
+    "category": "Background Jobs",
+    "question": "Why are poison-pill messages dangerous without safeguards?",
+    "options": [
+      "They can block workers by failing repeatedly forever",
+      "They automatically upgrade delivery to exactly-once mode",
+      "They compress better than normal successfully processed jobs",
+      "They force queues to switch into synchronous RPC mode"
+    ],
+    "answer": "They can block workers by failing repeatedly forever",
+    "explanation": "Poison messages can stall consumers without DLQ/limits."
+  },
+  {
+    "id": "q116",
+    "category": "RAG",
+    "question": "What is the core idea of Retrieval-Augmented Generation?",
+    "options": [
+      "Fetch relevant context and condition the LLM on it",
+      "Fine-tune a new base model for every user question",
+      "Replace embeddings with random document sampling only",
+      "Serve answers exclusively from CDN-cached HTML pages"
+    ],
+    "answer": "Fetch relevant context and condition the LLM on it",
+    "explanation": "RAG retrieves evidence then generates grounded answers."
+  },
+  {
+    "id": "q117",
+    "category": "RAG",
+    "question": "Why chunk documents before embedding them for RAG?",
+    "options": [
+      "Keep retrieval units focused and within model context limits",
+      "Force the LLM to ignore citations and invent sources",
+      "Guarantee that one chunk always equals one PDF page",
+      "Eliminate the need for any similarity search index"
+    ],
+    "answer": "Keep retrieval units focused and within model context limits",
+    "explanation": "Chunking yields manageable, relevant retrieval units."
+  },
+  {
+    "id": "q118",
+    "category": "RAG",
+    "question": "What does a reranker typically do in a RAG pipeline?",
+    "options": [
+      "Reorder retrieved candidates with a more precise model",
+      "Delete the vector index after every successful answer",
+      "Convert SQL rows into object-storage multipart parts",
+      "Terminate TLS for embedding service gRPC connections"
+    ],
+    "answer": "Reorder retrieved candidates with a more precise model",
+    "explanation": "Rerankers refine the order of top retrieved chunks."
+  },
+  {
+    "id": "q119",
+    "category": "RAG",
+    "question": "Which failure mode is hallucination in a RAG system?",
+    "options": [
+      "Model asserts facts not supported by retrieved context",
+      "Vector DB returns zero hits because the collection is empty",
+      "Chunker splits text using a deterministic token budget",
+      "API gateway rate-limits embedding requests during spikes"
+    ],
+    "answer": "Model asserts facts not supported by retrieved context",
+    "explanation": "Hallucinations are unsupported fabricated statements."
+  },
+  {
+    "id": "q120",
+    "category": "RAG",
+    "question": "Why include citations/snippets from retrieved docs in answers?",
+    "options": [
+      "Improve trust and make factual claims inspectable",
+      "Increase token usage without any user-facing benefit",
+      "Disable filtering so tenants can see each other's data",
+      "Replace evaluation metrics with qualitative screenshots only"
+    ],
+    "answer": "Improve trust and make factual claims inspectable",
+    "explanation": "Citations help users verify grounded responses."
+  },
+  {
+    "id": "q121",
+    "category": "RAG",
+    "question": "What is a common reason RAG answers still miss key facts?",
+    "options": [
+      "Retrieval failed to surface the needed evidence chunks",
+      "The LLM temperature was set to exactly zero always",
+      "Cosine similarity cannot compare unit-normalized vectors",
+      "Object storage versioning was enabled on source PDFs"
+    ],
+    "answer": "Retrieval failed to surface the needed evidence chunks",
+    "explanation": "Bad retrieval is a frequent root cause of weak RAG."
+  },
+  {
+    "id": "q122",
+    "category": "RAG",
+    "question": "When is metadata filtering important before vector search?",
+    "options": [
+      "Restrict candidates by tenant, time, or document type",
+      "Convert all queries into unfiltered collection scans",
+      "Ensure embeddings ignore language and domain entirely",
+      "Force every user to share one global retrieval corpus"
+    ],
+    "answer": "Restrict candidates by tenant, time, or document type",
+    "explanation": "Filters constrain search to authorized/relevant subsets."
+  },
+  {
+    "id": "q123",
+    "category": "RAG",
+    "question": "What tradeoff does larger chunk size usually introduce?",
+    "options": [
+      "More context per hit but noisier less precise matches",
+      "Perfect recall with zero need for overlapping windows",
+      "Guaranteed fits inside any model context window size",
+      "Elimination of embeddings because keywords suffice"
+    ],
+    "answer": "More context per hit but noisier less precise matches",
+    "explanation": "Bigger chunks add context but can dilute relevance."
+  },
+  {
+    "id": "q124",
+    "category": "RAG",
+    "question": "Why evaluate RAG with groundedness / faithfulness metrics?",
+    "options": [
+      "Measure whether answers stick to retrieved evidence",
+      "Count only how many vectors were upserted overnight",
+      "Track CPU steal time on the embedding GPU machines",
+      "Ignore user questions and score random string outputs"
+    ],
+    "answer": "Measure whether answers stick to retrieved evidence",
+    "explanation": "Faithfulness checks alignment with retrieved context."
+  },
+  {
+    "id": "q125",
+    "category": "RAG",
+    "question": "What is query rewriting / HyDE sometimes used for?",
+    "options": [
+      "Improve retrieval by transforming sparse user questions",
+      "Delete duplicate vectors without checking payloads",
+      "Replace the generator with a pure keyword search UI",
+      "Convert MinIO objects into Redis sorted-set members"
+    ],
+    "answer": "Improve retrieval by transforming sparse user questions",
+    "explanation": "Query transforms can improve recall for vague prompts."
+  },
+  {
+    "id": "q126",
+    "category": "RAG",
+    "question": "Which store usually holds the searchable embeddings in RAG?",
+    "options": [
+      "A vector database such as Qdrant or similar ANN systems",
+      "An L4 load balancer pool of healthy TCP backends",
+      "A CDN edge cache of fingerprinted JavaScript bundles",
+      "A cron scheduler that only triggers nightly batch jobs"
+    ],
+    "answer": "A vector database such as Qdrant or similar ANN systems",
+    "explanation": "Vector DBs index embeddings for similarity retrieval."
+  },
+  {
+    "id": "q127",
+    "category": "RAG",
+    "question": "What should you do when source documents are updated often?",
+    "options": [
+      "Re-chunk, re-embed, and upsert/delete stale vectors",
+      "Keep old embeddings forever and never refresh indexes",
+      "Disable metadata filters so any tenant data can match",
+      "Serve answers only from the LLM's parametric memory"
+    ],
+    "answer": "Re-chunk, re-embed, and upsert/delete stale vectors",
+    "explanation": "Index freshness requires ongoing embedding updates."
+  },
+  {
+    "id": "q128",
+    "category": "RAG",
+    "question": "Why might you cache frequent RAG answers carefully?",
+    "options": [
+      "Cut cost/latency but invalidate when sources change",
+      "Cache forever even after documents are corrected",
+      "Share one cache entry across all tenants without keys",
+      "Skip retrieval entirely for every authenticated user"
+    ],
+    "answer": "Cut cost/latency but invalidate when sources change",
+    "explanation": "Caching helps if keyed and invalidated correctly."
+  },
+  {
+    "id": "q129",
+    "category": "RAG",
+    "question": "What is context window pressure in RAG generation?",
+    "options": [
+      "Too many retrieved tokens crowd out useful instructions",
+      "The vector DB runs out of disk for HNSW graph links",
+      "The API gateway rejects requests lacking idempotency keys",
+      "Postgres vacuum cannot remove dead tuples fast enough"
+    ],
+    "answer": "Too many retrieved tokens crowd out useful instructions",
+    "explanation": "Over-retrieval can overflow or dilute model context."
+  },
+  {
+    "id": "q130",
+    "category": "RAG",
+    "question": "Which pattern helps multi-hop questions needing several facts?",
+    "options": [
+      "Iterative retrieval agents that query, read, then requery",
+      "Single nearest-neighbor lookup with no follow-up steps",
+      "Static FAQ matching that ignores retrieved documents",
+      "Returning the embedding vector instead of generated text"
+    ],
+    "answer": "Iterative retrieval agents that query, read, then requery",
+    "explanation": "Multi-hop RAG often needs iterative retrieval loops."
+  },
+  {
+    "id": "q131",
+    "category": "Agents",
+    "question": "What distinguishes an agentic LLM workflow from one-shot prompting?",
+    "options": [
+      "The model plans, uses tools, and iterates toward a goal",
+      "A single completion returns text with no tool calls",
+      "Answers are produced only by deterministic regex rules",
+      "Retrieval is disabled and context is never refreshed"
+    ],
+    "answer": "The model plans, uses tools, and iterates toward a goal",
+    "explanation": "Agents loop with tools/planning beyond one completion."
+  },
+  {
+    "id": "q132",
+    "category": "Agents",
+    "question": "Why give agents tools with strict schemas and permissions?",
+    "options": [
+      "Reduce unsafe actions and make tool use reliable",
+      "Allow unrestricted shell access on every production host",
+      "Hide errors so failed tool calls look like successes",
+      "Remove the need for authentication on external APIs"
+    ],
+    "answer": "Reduce unsafe actions and make tool use reliable",
+    "explanation": "Constrained tools improve safety and reliability."
+  },
+  {
+    "id": "q133",
+    "category": "Agents",
+    "question": "What is a common failure mode of multi-step agents?",
+    "options": [
+      "Loops, tool thrashing, or drifting away from the goal",
+      "Exact reproducibility with temperature set above zero",
+      "Guaranteed global ACID commits across all tool backends",
+      "Zero token cost because planning happens offline only"
+    ],
+    "answer": "Loops, tool thrashing, or drifting away from the goal",
+    "explanation": "Agents can loop or wander without guardrails."
+  },
+  {
+    "id": "q134",
+    "category": "Agents",
+    "question": "Why keep a scratchpad / memory store for long agent tasks?",
+    "options": [
+      "Persist intermediate state beyond a single context window",
+      "Replace tool APIs with pure next-token prediction only",
+      "Ensure every step is executed exactly once worldwide",
+      "Disable observability so traces cannot leak prompts"
+    ],
+    "answer": "Persist intermediate state beyond a single context window",
+    "explanation": "External memory helps long-running agent workflows."
+  },
+  {
+    "id": "q135",
+    "category": "Agents",
+    "question": "What does tool-calling / function-calling enable for LLMs?",
+    "options": [
+      "Structured invocation of external APIs and systems",
+      "Automatic training of new foundation model weights",
+      "Physical deployment of containers onto Kubernetes nodes",
+      "Erasure coding of blobs across MinIO storage drives"
+    ],
+    "answer": "Structured invocation of external APIs and systems",
+    "explanation": "Tool calling lets models request structured side effects."
+  },
+  {
+    "id": "q136",
+    "category": "Agents",
+    "question": "When is a human-in-the-loop step most appropriate?",
+    "options": [
+      "High-impact actions need approval before execution",
+      "Reading a cached embedding for a non-sensitive query",
+      "Formatting markdown in a purely informational reply",
+      "Listing public documentation URLs already world-readable"
+    ],
+    "answer": "High-impact actions need approval before execution",
+    "explanation": "HITL fits irreversible or sensitive agent actions."
+  },
+  {
+    "id": "q137",
+    "category": "Agents",
+    "question": "What is an agent evaluator / grader useful for?",
+    "options": [
+      "Score trajectory quality and catch regressions in CI",
+      "Replace production monitoring with manual screenshots",
+      "Guarantee the agent never needs retrieval again",
+      "Convert all tool errors into successful final answers"
+    ],
+    "answer": "Score trajectory quality and catch regressions in CI",
+    "explanation": "Evals measure agent quality beyond vibes."
+  },
+  {
+    "id": "q138",
+    "category": "Agents",
+    "question": "Why separate planning from execution in some agent designs?",
+    "options": [
+      "Inspect/approve plans before costly or risky tool runs",
+      "Force the model to call every available tool each turn",
+      "Hide intermediate reasoning from all observability systems",
+      "Ensure plans are discarded before any user feedback"
+    ],
+    "answer": "Inspect/approve plans before costly or risky tool runs",
+    "explanation": "Plan-then-act enables review and safer execution."
+  },
+  {
+    "id": "q139",
+    "category": "Agents",
+    "question": "What risk grows when agents can write to production systems?",
+    "options": [
+      "Incorrect tool calls may mutate real customer data",
+      "Embeddings become higher dimensional after each write",
+      "Load balancers stop performing HTTP health checks",
+      "Frontend bundles automatically include server secrets"
+    ],
+    "answer": "Incorrect tool calls may mutate real customer data",
+    "explanation": "Write access amplifies blast radius of model mistakes."
+  },
+  {
+    "id": "q140",
+    "category": "Agents",
+    "question": "Which pattern helps agents recover from tool failures?",
+    "options": [
+      "Typed errors, retries with limits, and fallback strategies",
+      "Infinite retries with no backoff or circuit breaking",
+      "Swallowing exceptions and inventing successful outputs",
+      "Disabling logs so failures cannot be diagnosed later"
+    ],
+    "answer": "Typed errors, retries with limits, and fallback strategies",
+    "explanation": "Bounded retries and clear errors improve recovery."
+  },
+  {
+    "id": "q141",
+    "category": "Agents",
+    "question": "What is a router/orchestrator agent responsible for?",
+    "options": [
+      "Delegating subtasks to specialized tools or sub-agents",
+      "Storing all vectors and running HNSW search locally",
+      "Terminating TLS for every public browser connection",
+      "Vacuuming Postgres tables on a fixed nightly schedule"
+    ],
+    "answer": "Delegating subtasks to specialized tools or sub-agents",
+    "explanation": "Orchestrators route work across specialized components."
+  },
+  {
+    "id": "q142",
+    "category": "Agents",
+    "question": "Why constrain maximum agent steps / token budgets?",
+    "options": [
+      "Bound cost and prevent runaway tool-calling loops",
+      "Guarantee the best answer quality without any tradeoffs",
+      "Force agents to use production write credentials always",
+      "Disable tracing so prompt injection cannot be detected"
+    ],
+    "answer": "Bound cost and prevent runaway tool-calling loops",
+    "explanation": "Step/token caps control cost and failure modes."
+  },
+  {
+    "id": "q143",
+    "category": "Agents",
+    "question": "What does prompt injection target in tool-using agents?",
+    "options": [
+      "Malicious content that tries to override system instructions",
+      "Normal JSON schemas that validate tool argument types",
+      "Health-check probes from the load balancer tier",
+      "Scheduled vacuum jobs in the primary database cluster"
+    ],
+    "answer": "Malicious content that tries to override system instructions",
+    "explanation": "Prompt injection manipulates model/tool behavior via text."
+  },
+  {
+    "id": "q144",
+    "category": "Agents",
+    "question": "When should an agent prefer retrieval before acting?",
+    "options": [
+      "Decisions depend on up-to-date private knowledge sources",
+      "The task is pure arithmetic with no external facts needed",
+      "The only goal is to regenerate the system prompt text",
+      "Network access is disabled and tools cannot be called"
+    ],
+    "answer": "Decisions depend on up-to-date private knowledge sources",
+    "explanation": "RAG-first helps when answers need fresh private context."
+  },
+  {
+    "id": "q145",
+    "category": "Agents",
+    "question": "What is a useful observability signal for agent systems?",
+    "options": [
+      "Traces of prompts, tool calls, latencies, and outcomes",
+      "Only final user-visible text with no intermediate spans",
+      "CPU temperature of the developer's laptop during demos",
+      "Number of CSS classes in the related frontend bundle"
+    ],
+    "answer": "Traces of prompts, tool calls, latencies, and outcomes",
+    "explanation": "Full trajectories make debugging and evals possible."
+  },
+  {
+    "id": "q146",
+    "category": "Architecture",
+    "question": "What is the core benefit of the cache-aside pattern?",
+    "options": [
+      "App reads cache first and loads DB on misses then fills cache",
+      "DB writes are blocked until every CDN edge is updated",
+      "Caches become the only durable system of record forever",
+      "Clients talk directly to disks bypassing application servers"
+    ],
+    "answer": "App reads cache first and loads DB on misses then fills cache",
+    "explanation": "Cache-aside: check cache, on miss read DB and populate."
+  },
+  {
+    "id": "q147",
+    "category": "Architecture",
+    "question": "Which statement best describes CQRS at a high level?",
+    "options": [
+      "Separate models/paths for reading versus writing data",
+      "Require every query to lock the entire database cluster",
+      "Store all writes only in CDN edge caches worldwide",
+      "Replace APIs with nightly CSV exchanges between teams"
+    ],
+    "answer": "Separate models/paths for reading versus writing data",
+    "explanation": "CQRS splits read and write responsibilities/models."
+  },
+  {
+    "id": "q148",
+    "category": "Architecture",
+    "question": "What does the strangler-fig pattern help teams do?",
+    "options": [
+      "Incrementally replace a monolith with new services",
+      "Rewrite everything in one big-bang cutover weekend",
+      "Delete tests so migrations can move faster unchecked",
+      "Share one database user with superuser privileges only"
+    ],
+    "answer": "Incrementally replace a monolith with new services",
+    "explanation": "Strangler fig migrates functionality piece by piece."
+  },
+  {
+    "id": "q149",
+    "category": "Architecture",
+    "question": "Why are circuit breakers used between microservices?",
+    "options": [
+      "Fail fast and shed load when a dependency is unhealthy",
+      "Guarantee exactly-once delivery across all async topics",
+      "Automatically merge conflicting vector embeddings",
+      "Convert REST APIs into columnar analytic warehouses"
+    ],
+    "answer": "Fail fast and shed load when a dependency is unhealthy",
+    "explanation": "Circuit breakers stop calling failing dependencies."
+  },
+  {
+    "id": "q150",
+    "category": "Architecture",
+    "question": "What is a practical reason to prefer managed cloud services?",
+    "options": [
+      "Reduce operational toil for HA, backups, and patching",
+      "Eliminate all need for application-level correctness",
+      "Make network partitions impossible inside a region",
+      "Guarantee zero cost regardless of request volume"
+    ],
+    "answer": "Reduce operational toil for HA, backups, and patching",
+    "explanation": "Managed services shift undifferentiated ops burden."
+  }
+]

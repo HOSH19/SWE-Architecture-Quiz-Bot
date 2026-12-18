@@ -1,0 +1,37 @@
+name: Daily SWE Architecture Quiz
+
+on:
+  schedule:
+    # 7:00 AM Singapore Time (SGT = UTC+8) → 23:00 UTC previous day
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      quiz_seed:
+        description: "Optional date seed (YYYY-MM-DD). Leave empty for today SGT."
+        required: false
+        default: ""
+
+jobs:
+  send-quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate question bank
+        run: python -c "from send_quiz import load_questions, QUESTIONS_PATH; qs=load_questions(QUESTIONS_PATH); print(f'OK: {len(qs)} questions')"
+
+      - name: Send daily quiz
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          QUIZ_SEED: ${{ inputs.quiz_seed }}
+        run: python send_quiz.py
